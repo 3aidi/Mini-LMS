@@ -19,15 +19,6 @@ FEATURES
 8. Sort by GPA - Sort by highest GPA first
 9. Exit - Close the application
 
-HOW TO COMPILE
---------------
-Windows (MinGW):
-  g++ -o Apex main.cpp
-
-Or use Code::Blocks:
-  - Open Apex.cbp
-  - Click Build → Compile & Run
-
 HOW TO USE
 ----------
 1. Run the program
@@ -67,17 +58,8 @@ NOTES
 - IDs must be unique (no duplicates allowed)
 - Program uses stack-based LIFO ordering for efficient insertion
 
-REQUIREMENTS
-------------
-- C++ 11 or later
-- MinGW or GCC compiler (Windows)
-- Code::Blocks (optional, for IDE)
-
 TROUBLESHOOTING
 ---------------
-Q: Compiler not found?
-A: Install MinGW or use Code::Blocks with built-in compiler
-
 Q: Input validation errors?
 A: Check your input matches the required format:
    - IDs and ages: numbers only
