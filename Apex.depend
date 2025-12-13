@@ -1,0 +1,28 @@
+# depslib dependency file v1.0
+1765582773 source:c:\users\elaid\onedrive\desktop\apex\main.cpp
+	<iostream>
+	"MenuFunctions.h"
+
+1765580511 c:\users\elaid\onedrive\desktop\apex\menufunctions.h
+	"StudentManager.h"
+	"InputHandler.h"
+
+1765584387 c:\users\elaid\onedrive\desktop\apex\studentmanager.h
+	"student.h"
+	"InputHandler.h"
+
+1765581285 c:\users\elaid\onedrive\desktop\apex\student.h
+	<iostream>
+	<string>
+	<iomanip>
+
+1765575106 c:\users\elaid\onedrive\desktop\apex\inputhandler.h
+	<string>
+	<iostream>
+	"InputValidator.h"
+
+1765582917 c:\users\elaid\onedrive\desktop\apex\inputvalidator.h
+	<string>
+	<iostream>
+	<cctype>
+
