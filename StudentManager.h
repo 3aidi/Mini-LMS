@@ -3,6 +3,7 @@
 
 #include "student.h"
 #include "InputHandler.h"
+#include <functional>
 
 using namespace std;
 
@@ -26,6 +27,38 @@ private:
         // Relink the nodes
         node1->next = node2->next;
         node2->next = node1;
+    }
+
+    // Generic bubble sort helper (reduces code duplication)
+    void bubbleSort(function<bool(Student*, Student*)> compare, const string& fieldName, const string& order) {
+        if (!head || !head->next) {
+            cout << "Nothing to sort!\n";
+            return;
+        }
+        
+        bool swapped = true;
+        while (swapped) {
+            swapped = false;
+            Student* prev = nullptr;
+            Student* current = head;
+            
+            while (current->next) {
+                if (compare(current, current->next)) {
+                    swapNodes(prev, current);
+                    swapped = true;
+                    if (prev) {
+                        current = prev->next;
+                    } else {
+                        current = head;
+                    }
+                } else {
+                    prev = current;
+                    current = current->next;
+                }
+            }
+        }
+        
+        cout << "Sorted by " << fieldName << " (" << order << ")!\n";
     }
 
 public:
@@ -169,158 +202,34 @@ public:
     
     // Sort students by name (A-Z or Z-A)
     void sortByName(bool ascending = true) {
-        if (!head || !head->next) {
-            cout << "Nothing to sort!\n";
-            return;
-        }
-        
-        // Bubble sort: keep swapping until sorted
-        bool swapped = true;
-        while (swapped) {
-            swapped = false;
-            Student* prev = nullptr;
-            Student* current = head;
-            
-            while (current->next) {
-                // If ascending: current > next, swap. If descending: current < next, swap
-                bool shouldSwap = ascending ? 
-                    (current->getName() > current->next->getName()) :
-                    (current->getName() < current->next->getName());
-                
-                if (shouldSwap) {
-                    swapNodes(prev, current);
-                    swapped = true;
-                    if (prev) {
-                        current = prev->next;
-                    } else {
-                        current = head;
-                    }
-                } else {
-                    prev = current;
-                    current = current->next;
-                }
-            }
-        }
-        
-        string order = ascending ? "ascending" : "descending";
-        cout << "Sorted by name (" << order << ")!\n";
+        auto cmp = [ascending](Student* a, Student* b) {
+            return ascending ? (a->getName() > b->getName()) : (a->getName() < b->getName());
+        };
+        bubbleSort(cmp, "name", ascending ? "ascending" : "descending");
     }
     
     // Sort students by GPA (highest first or lowest first)
     void sortByGPA(bool descending = true) {
-        if (!head || !head->next) {
-            cout << "Nothing to sort!\n";
-            return;
-        }
-        
-        // Bubble sort: keep swapping until sorted
-        bool swapped = true;
-        while (swapped) {
-            swapped = false;
-            Student* prev = nullptr;
-            Student* current = head;
-            
-            while (current->next) {
-                // If descending: current < next, swap. If ascending: current > next, swap
-                bool shouldSwap = descending ? 
-                    (current->getGpa() < current->next->getGpa()) :
-                    (current->getGpa() > current->next->getGpa());
-                
-                if (shouldSwap) {
-                    swapNodes(prev, current);
-                    swapped = true;
-                    if (prev) {
-                        current = prev->next;
-                    } else {
-                        current = head;
-                    }
-                } else {
-                    prev = current;
-                    current = current->next;
-                }
-            }
-        }
-        
-        string order = descending ? "descending" : "ascending";
-        cout << "Sorted by GPA (" << order << ")!\n";
+        auto cmp = [descending](Student* a, Student* b) {
+            return descending ? (a->getGpa() < b->getGpa()) : (a->getGpa() > b->getGpa());
+        };
+        bubbleSort(cmp, "GPA", descending ? "descending" : "ascending");
     }
 
     // Sort students by Age (ascending or descending)
     void sortByAge(bool ascending = true) {
-        if (!head || !head->next) {
-            cout << "Nothing to sort!\n";
-            return;
-        }
-        
-        // Bubble sort: keep swapping until sorted
-        bool swapped = true;
-        while (swapped) {
-            swapped = false;
-            Student* prev = nullptr;
-            Student* current = head;
-            
-            while (current->next) {
-                // If ascending: current > next, swap. If descending: current < next, swap
-                bool shouldSwap = ascending ? 
-                    (current->getAge() > current->next->getAge()) :
-                    (current->getAge() < current->next->getAge());
-                
-                if (shouldSwap) {
-                    swapNodes(prev, current);
-                    swapped = true;
-                    if (prev) {
-                        current = prev->next;
-                    } else {
-                        current = head;
-                    }
-                } else {
-                    prev = current;
-                    current = current->next;
-                }
-            }
-        }
-        
-        string order = ascending ? "ascending" : "descending";
-        cout << "Sorted by age (" << order << ")!\n";
+        auto cmp = [ascending](Student* a, Student* b) {
+            return ascending ? (a->getAge() > b->getAge()) : (a->getAge() < b->getAge());
+        };
+        bubbleSort(cmp, "age", ascending ? "ascending" : "descending");
     }
 
     // Sort students by ID (ascending or descending)
     void sortByID(bool ascending = true) {
-        if (!head || !head->next) {
-            cout << "Nothing to sort!\n";
-            return;
-        }
-        
-        // Bubble sort: keep swapping until sorted
-        bool swapped = true;
-        while (swapped) {
-            swapped = false;
-            Student* prev = nullptr;
-            Student* current = head;
-            
-            while (current->next) {
-                // If ascending: current > next, swap. If descending: current < next, swap
-                bool shouldSwap = ascending ? 
-                    (current->getId() > current->next->getId()) :
-                    (current->getId() < current->next->getId());
-                
-                if (shouldSwap) {
-                    swapNodes(prev, current);
-                    swapped = true;
-                    if (prev) {
-                        current = prev->next;
-                    } else {
-                        current = head;
-                    }
-                } else {
-                    prev = current;
-                    current = current->next;
-                }
-            }
-        }
-        
-        string order = ascending ? "ascending" : "descending";
-        cout << "Sorted by ID (" << order << ")!\n";
+        auto cmp = [ascending](Student* a, Student* b) {
+            return ascending ? (a->getId() > b->getId()) : (a->getId() < b->getId());
+        };
+        bubbleSort(cmp, "ID", ascending ? "ascending" : "descending");
     }
     
     // Check if the list is empty
