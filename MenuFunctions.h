@@ -14,19 +14,18 @@ void displayMenu() {
     cout << "4. Search Student by Name" << endl;
     cout << "5. Update Student Information" << endl;
     cout << "6. Display All Students" << endl;
-    cout << "7. Sort Students by Name" << endl;
-    cout << "8. Sort Students by GPA" << endl;
-    cout << "9. Exit" << endl;
+    cout << "7. Advanced Sort" << endl;
+    cout << "8. Exit" << endl;
     cout << "=====================================" << endl;
     cout << "Enter your choice: ";
 }
 
 void addNewStudent(StudentManager& manager) {
-    cout << "\n--- Add New Student ---" << endl;
+    cout << "\n--- Add New Student ---\n";
     int id = InputHandler::getIntInput("Enter Student ID: ");
-    string name = InputHandler::getStringInput("Enter Student Name: ");
+    string name = InputHandler::getNameInput("Enter Student Name: ");
     int age = InputHandler::getIntInput("Enter Student Age: ");
-    float gpa = InputHandler::getFloatInput("Enter Student GPA: ");
+    float gpa = InputHandler::getGpaInput("Enter Student GPA: ");
     
     manager.addStudent(id, name, age, gpa);
 }
@@ -70,6 +69,39 @@ void updateStudentInfo(StudentManager& manager) {
     cout << "\n--- Update Student ---" << endl;
     int id = InputHandler::getIntInput("Enter Student ID: ");
     manager.updateStudent(id);
+}
+
+void advancedSort(StudentManager& manager) {
+    cout << "\n===== SORT OPTIONS =====" << endl;
+    cout << "1. Sort by Name" << endl;
+    cout << "2. Sort by GPA" << endl;
+    cout << "3. Sort by Age" << endl;
+    cout << "4. Sort by ID" << endl;
+    cout << "========================" << endl;
+    
+    int field = InputHandler::getIntInput("Choose field to sort by: ");
+    
+    cout << "\n1. Ascending  2. Descending\n";
+    int order = InputHandler::getIntInput("Choose sort order: ");
+    
+    bool ascending = (order == 1);
+    
+    switch (field) {
+        case 1:
+            manager.sortByName(ascending);
+            break;
+        case 2:
+            manager.sortByGPA(!ascending);  // GPA is descending by default (highest first)
+            break;
+        case 3:
+            manager.sortByAge(ascending);
+            break;
+        case 4:
+            manager.sortByID(ascending);
+            break;
+        default:
+            cout << "Invalid choice!\n";
+    }
 }
 
 #endif

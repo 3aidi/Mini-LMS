@@ -2,6 +2,7 @@
 #define STUDENT_MANAGER_H
 
 #include "student.h"
+#include "InputHandler.h"
 
 using namespace std;
 
@@ -125,14 +126,11 @@ public:
         }
         
         // Show update menu
-        cout << "\n1. Update Name  2. Update Age  3. Update GPA\nChoice: ";
-        int choice;
-        cin >> choice;
-        cin.ignore();
+        int choice = InputHandler::getIntInput("\n1. Update Name\n2. Update Age\n3. Update GPA\nChoice: ");
         
         switch (choice) {
             case 1:
-                student->setName(InputHandler::getStringInput("New name: "));
+                student->setName(InputHandler::getNameInput("New name: "));
                 cout << "Updated!\n";
                 return true;
             case 2:
@@ -140,7 +138,7 @@ public:
                 cout << "Updated!\n";
                 return true;
             case 3:
-                student->setGpa(InputHandler::getFloatInput("New GPA: "));
+                student->setGpa(InputHandler::getGpaInput("New GPA: "));
                 cout << "Updated!\n";
                 return true;
             default:
@@ -169,8 +167,8 @@ public:
         cout << "==================================\n";
     }
     
-    // Sort students by name (A-Z)
-    void sortByName() {
+    // Sort students by name (A-Z or Z-A)
+    void sortByName(bool ascending = true) {
         if (!head || !head->next) {
             cout << "Nothing to sort!\n";
             return;
@@ -184,12 +182,14 @@ public:
             Student* current = head;
             
             while (current->next) {
-                // If current name > next name, swap them
-                if (current->getName() > current->next->getName()) {
+                // If ascending: current > next, swap. If descending: current < next, swap
+                bool shouldSwap = ascending ? 
+                    (current->getName() > current->next->getName()) :
+                    (current->getName() < current->next->getName());
+                
+                if (shouldSwap) {
                     swapNodes(prev, current);
                     swapped = true;
-                    // After swap, prev->next points to what was current->next
-                    // Move prev forward, but current stays (it's now after the swapped node)
                     if (prev) {
                         current = prev->next;
                     } else {
@@ -202,11 +202,12 @@ public:
             }
         }
         
-        cout << "Sorted by name!\n";
+        string order = ascending ? "ascending" : "descending";
+        cout << "Sorted by name (" << order << ")!\n";
     }
     
-    // Sort students by GPA (highest first)
-    void sortByGPA() {
+    // Sort students by GPA (highest first or lowest first)
+    void sortByGPA(bool descending = true) {
         if (!head || !head->next) {
             cout << "Nothing to sort!\n";
             return;
@@ -220,12 +221,14 @@ public:
             Student* current = head;
             
             while (current->next) {
-                // If current GPA < next GPA, swap them (highest first)
-                if (current->getGpa() < current->next->getGpa()) {
+                // If descending: current < next, swap. If ascending: current > next, swap
+                bool shouldSwap = descending ? 
+                    (current->getGpa() < current->next->getGpa()) :
+                    (current->getGpa() > current->next->getGpa());
+                
+                if (shouldSwap) {
                     swapNodes(prev, current);
                     swapped = true;
-                    // After swap, prev->next points to what was current->next
-                    // Move prev forward, but current stays (it's now after the swapped node)
                     if (prev) {
                         current = prev->next;
                     } else {
@@ -238,7 +241,86 @@ public:
             }
         }
         
-        cout << "Sorted by GPA!\n";
+        string order = descending ? "descending" : "ascending";
+        cout << "Sorted by GPA (" << order << ")!\n";
+    }
+
+    // Sort students by Age (ascending or descending)
+    void sortByAge(bool ascending = true) {
+        if (!head || !head->next) {
+            cout << "Nothing to sort!\n";
+            return;
+        }
+        
+        // Bubble sort: keep swapping until sorted
+        bool swapped = true;
+        while (swapped) {
+            swapped = false;
+            Student* prev = nullptr;
+            Student* current = head;
+            
+            while (current->next) {
+                // If ascending: current > next, swap. If descending: current < next, swap
+                bool shouldSwap = ascending ? 
+                    (current->getAge() > current->next->getAge()) :
+                    (current->getAge() < current->next->getAge());
+                
+                if (shouldSwap) {
+                    swapNodes(prev, current);
+                    swapped = true;
+                    if (prev) {
+                        current = prev->next;
+                    } else {
+                        current = head;
+                    }
+                } else {
+                    prev = current;
+                    current = current->next;
+                }
+            }
+        }
+        
+        string order = ascending ? "ascending" : "descending";
+        cout << "Sorted by age (" << order << ")!\n";
+    }
+
+    // Sort students by ID (ascending or descending)
+    void sortByID(bool ascending = true) {
+        if (!head || !head->next) {
+            cout << "Nothing to sort!\n";
+            return;
+        }
+        
+        // Bubble sort: keep swapping until sorted
+        bool swapped = true;
+        while (swapped) {
+            swapped = false;
+            Student* prev = nullptr;
+            Student* current = head;
+            
+            while (current->next) {
+                // If ascending: current > next, swap. If descending: current < next, swap
+                bool shouldSwap = ascending ? 
+                    (current->getId() > current->next->getId()) :
+                    (current->getId() < current->next->getId());
+                
+                if (shouldSwap) {
+                    swapNodes(prev, current);
+                    swapped = true;
+                    if (prev) {
+                        current = prev->next;
+                    } else {
+                        current = head;
+                    }
+                } else {
+                    prev = current;
+                    current = current->next;
+                }
+            }
+        }
+        
+        string order = ascending ? "ascending" : "descending";
+        cout << "Sorted by ID (" << order << ")!\n";
     }
     
     // Check if the list is empty
