@@ -37,14 +37,9 @@ int main() {
                 manager.displayAll();
                 break;
             case 7:
-                cout << "\n--- Sort by Name ---\n";
-                manager.sortByName();
+                advancedSort(manager);
                 break;
             case 8:
-                cout << "\n--- Sort by GPA ---\n";
-                manager.sortByGPA();
-                break;
-            case 9:
                 cout << "\nThank you for using Student Management System. Goodbye!\n";
                 return 0;
             default:
