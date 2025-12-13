@@ -126,10 +126,7 @@ public:
         }
         
         // Show update menu
-        cout << "\n1. Update Name  2. Update Age  3. Update GPA\nChoice: ";
-        int choice;
-        cin >> choice;
-        cin.ignore();
+        int choice = InputHandler::getIntInput("\n1. Update Name\n2. Update Age\n3. Update GPA\nChoice: ");
         
         switch (choice) {
             case 1:
