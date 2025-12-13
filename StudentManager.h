@@ -2,6 +2,7 @@
 #define STUDENT_MANAGER_H
 
 #include "student.h"
+#include "InputHandler.h"
 
 using namespace std;
 
