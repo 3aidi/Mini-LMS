@@ -1,5 +1,6 @@
 #include <iostream>
 #include "MenuFunctions.h"
+#include "InputHandler.h"
 
 using namespace std;
 
@@ -9,8 +10,7 @@ int main() {
     
     while (true) {
         displayMenu();
-        cin >> choice;
-        cin.ignore();
+        choice = InputHandler::getIntInput("");
         
         switch (choice) {
             case 1:
