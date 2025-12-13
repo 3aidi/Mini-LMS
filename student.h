@@ -15,7 +15,7 @@ private:
     string name;
     int age;
     float gpa;
-    float grades[MAX_GRADES];
+    float grades[MAX_GRADES]{};  // zero-initialized
     int gradeCount;
     
     friend class StudentManager;  // Allow StudentManager to access private members
@@ -45,7 +45,7 @@ public:
     void setName(string n) { name = n; }
     void setAge(int a) { age = a; }
     void setGpa(float g) { gpa = g; }
-    void setGradeCount(int gc) { gradeCount = gc; }
+    void setGradeCount(int gc) { gradeCount = (gc < 0) ? 0 : (gc > MAX_GRADES ? MAX_GRADES : gc); }
     void setGrade(int index, float g) {
         if (index >= 0 && index < MAX_GRADES)
             grades[index] = g;
@@ -69,12 +69,13 @@ public:
         cout << "========================================\n" << endl;
     }
     
-    void addGrade(float g) {
+    bool addGrade(float g) {
         if (gradeCount < MAX_GRADES) {
             grades[gradeCount++] = g;
-        } else {
-            cout << "Maximum grades reached!\n";
+            return true;
         }
+        cout << "Maximum grades reached!\n";
+        return false;
     }
 };
 
