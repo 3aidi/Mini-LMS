@@ -6,6 +6,8 @@ using namespace std;
 
 int main() {
     StudentManager manager;
+    manager.loadFromCSV("students.csv");
+    
     int choice;
     
     while (true) {
@@ -15,10 +17,12 @@ int main() {
         switch (choice) {
             case 1:
                 addNewStudent(manager);
+                manager.saveToCSV("students.csv");
                 break;
             
             case 2:
                 deleteStudentById(manager);
+                manager.saveToCSV("students.csv");
                 break;
             
             case 3:
@@ -31,6 +35,7 @@ int main() {
             
             case 5:
                 updateStudentInfo(manager);
+                manager.saveToCSV("students.csv");
                 break;
             
             case 6:
@@ -40,6 +45,7 @@ int main() {
                 advancedSort(manager);
                 break;
             case 8:
+                manager.saveToCSV("students.csv");
                 cout << "\nThank you for using Student Management System. Goodbye!\n";
                 return 0;
             default:

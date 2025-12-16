@@ -4,6 +4,8 @@
 #include "student.h"
 #include "InputHandler.h"
 #include <functional>
+#include <fstream>
+#include <iomanip>
 
 using namespace std;
 
@@ -235,6 +237,65 @@ public:
     // Check if the list is empty
     bool isEmpty() {
         return !head;
+    }
+    
+    // Load students from CSV file (format: id,name,age,gpa)
+    void loadFromCSV(const string& filename) {
+        ifstream file(filename);
+        if (!file.is_open()) {
+            return;
+        }
+        
+        string line;
+        while (getline(file, line)) {
+            if (line.empty()) continue;
+            
+            try {
+                size_t pos1 = line.find(',');
+                size_t pos2 = line.find(',', pos1 + 1);
+                size_t pos3 = line.find(',', pos2 + 1);
+                
+                if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos) {
+                    continue;
+                }
+                
+                int id = stoi(line.substr(0, pos1));
+                string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
+                int age = stoi(line.substr(pos2 + 1, pos3 - pos2 - 1));
+                float gpa = stof(line.substr(pos3 + 1));
+                
+                Student* newStudent = new Student(id, name, age, gpa);
+                if (!searchById(id)) {
+                    newStudent->next = head;
+                    head = newStudent;
+                } else {
+                    delete newStudent;
+                }
+            } catch (...) {
+                continue;
+            }
+        }
+        
+        file.close();
+    }
+    
+    // Save all students to CSV file
+    void saveToCSV(const string& filename) {
+        ofstream file(filename);
+        if (!file.is_open()) {
+            return;
+        }
+        
+        Student* current = head;
+        while (current) {
+            file << current->getId() << ","
+                 << current->getName() << ","
+                 << current->getAge() << ","
+                 << fixed << setprecision(2) << current->getGpa() << "\n";
+            current = current->next;
+        }
+        
+        file.close();
     }
 };
 
