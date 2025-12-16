@@ -22,12 +22,38 @@ void displayMenu() {
 
 void addNewStudent(StudentManager& manager) {
     cout << "\n--- Add New Student ---\n";
-    int id = InputHandler::getIntInput("Enter Student ID: ");
+    
+    string id;
+    bool idExists = true;
+    while (idExists) {
+        id = InputHandler::getIdInput("Enter Student ID: ");
+        if (manager.searchById(id)) {
+            cout << "Error: ID already exists! Please try a different ID.\n";
+            idExists = true;
+        } else {
+            idExists = false;
+        }
+    }
+    
     string name = InputHandler::getNameInput("Enter Student Name: ");
-    int age = InputHandler::getIntInput("Enter Student Age: ");
+    int age = InputHandler::getAgeInput("Enter Student Age: ");
     float gpa = InputHandler::getGpaInput("Enter Student GPA: ");
     
-    manager.addStudent(id, name, age, gpa);
+    bool success = manager.addStudent(id, name, age, gpa);
+    
+    if (success) {
+        cout << "\n--- Optional Fields ---\n";
+        string email = InputHandler::getOptionalEmailInput("Enter Email");
+        string dept = InputHandler::getOptionalDepartmentInput("Enter Department");
+        int year = InputHandler::getOptionalYearInput("Enter Year of Study");
+        
+        Student* student = manager.searchById(id);
+        if (student) {
+            if (!email.empty()) student->setEmail(email);
+            if (!dept.empty()) student->setDepartment(dept);
+            if (year > 0) student->setYearOfStudy(year);
+        }
+    }
 }
 
 void deleteStudentById(StudentManager& manager) {
@@ -37,13 +63,13 @@ void deleteStudentById(StudentManager& manager) {
         return;
     }
     
-    int id = InputHandler::getIntInput("Enter Student ID to delete: ");
+    string id = InputHandler::getIdInput("Enter Student ID to delete: ");
     manager.deleteStudent(id);
 }
 
 void searchStudentById(StudentManager& manager) {
     cout << "\n--- Search Student by ID ---" << endl;
-    int id = InputHandler::getIntInput("Enter Student ID: ");
+    string id = InputHandler::getIdInput("Enter Student ID: ");
     
     Student* student = manager.searchById(id);
     if (student != nullptr) {
@@ -67,7 +93,7 @@ void searchStudentByName(StudentManager& manager) {
 
 void updateStudentInfo(StudentManager& manager) {
     cout << "\n--- Update Student ---" << endl;
-    int id = InputHandler::getIntInput("Enter Student ID: ");
+    string id = InputHandler::getIdInput("Enter Student ID: ");
     manager.updateStudent(id);
 }
 

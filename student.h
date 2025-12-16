@@ -11,38 +11,43 @@ const int MAX_GRADES = 5;
 
 class Student {
 private:
-    int id;
+    string id;
     string name;
     int age;
     float gpa;
-    float grades[MAX_GRADES]{};  // zero-initialized
+    float grades[MAX_GRADES]{};
     int gradeCount;
-    
-    friend class StudentManager;  // Allow StudentManager to access private members
-
-public:
+    string email;
+    string department;
+    int yearOfStudy;
     Student* next;
     
-    Student() : id(0), name(""), age(0), gpa(0.0f), gradeCount(0), next(nullptr) {}
+    friend class StudentManager;
+
+public:
     
-    Student(int i, string n, int a, float g) 
-        : id(i), name(n), age(a), gpa(g), gradeCount(0), next(nullptr) {}
+    Student() : id(""), name(""), age(0), gpa(0.0f), gradeCount(0), 
+                email(""), department(""), yearOfStudy(0), next(nullptr) {}
     
-    // Getters
-    int getId() const { return id; }
+    Student(const string& i, const string& n, int a, float g) 
+        : id(i), name(n), age(a), gpa(g), gradeCount(0), 
+          email(""), department(""), yearOfStudy(0), next(nullptr) {}
+    
+    string getId() const { return id; }
     string getName() const { return name; }
     int getAge() const { return age; }
     float getGpa() const { return gpa; }
     int getGradeCount() const { return gradeCount; }
     float getGrade(int index) const { 
-        if (index >= 0 && index < gradeCount) 
-            return grades[index]; 
+        if (index >= 0 && index < gradeCount) return grades[index]; 
         return 0.0f;
     }
+    string getEmail() const { return email; }
+    string getDepartment() const { return department; }
+    int getYearOfStudy() const { return yearOfStudy; }
     
-    // Setters
-    void setId(int i) { id = i; }
-    void setName(string n) { name = n; }
+    void setId(const string& i) { id = i; }
+    void setName(const string& n) { name = n; }
     void setAge(int a) { age = a; }
     void setGpa(float g) { gpa = g; }
     void setGradeCount(int gc) { gradeCount = (gc < 0) ? 0 : (gc > MAX_GRADES ? MAX_GRADES : gc); }
@@ -50,18 +55,29 @@ public:
         if (index >= 0 && index < MAX_GRADES)
             grades[index] = g;
     }
+    void setEmail(const string& e) { email = e; }
+    void setDepartment(const string& d) { department = d; }
+    void setYearOfStudy(int y) { 
+        if (y >= 1 && y <= 7) yearOfStudy = y; 
+    }
     
     void displayInfo() const {
         cout << "\n========================================" << endl;
         cout << "ID: " << id << endl;
         cout << "Name: " << name << endl;
         cout << "Age: " << age << endl;
-        cout << "GPA: " << fixed << setprecision(2) << gpa << endl;
+        cout << fixed << setprecision(2);
+        cout << "GPA: " << gpa << endl;
+        
+        if (!email.empty()) cout << "Email: " << email << endl;
+        if (!department.empty()) cout << "Department: " << department << endl;
+        if (yearOfStudy > 0) cout << "Year of Study: " << yearOfStudy << endl;
         
         if (gradeCount > 0) {
+            cout << setprecision(1);
             cout << "Grades: ";
             for (int i = 0; i < gradeCount; i++) {
-                cout << fixed << setprecision(1) << grades[i];
+                cout << grades[i];
                 if (i < gradeCount - 1) cout << ", ";
             }
             cout << endl;

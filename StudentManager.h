@@ -76,7 +76,7 @@ public:
     }
     
     // Add a new student to the beginning (stack push - O(1))
-    bool addStudent(int id, string name, int age, float gpa) {
+    bool addStudent(string id, string name, int age, float gpa) {
         // Check if ID already exists
         if (searchById(id)) {
             cout << "Error: ID already exists!\n";
@@ -93,7 +93,7 @@ public:
     }
     
     // Delete a student by ID
-    bool deleteStudent(int id) {
+    bool deleteStudent(string id) {
         // Check if list is empty
         if (!head) {
             cout << "Error: List is empty!\n";
@@ -129,7 +129,7 @@ public:
     }
     
     // Find a student by their ID
-    Student* searchById(int id) {
+    Student* searchById(string id) {
         Student* current = head;
         while (current) {
             if (current->getId() == id) {
@@ -153,7 +153,7 @@ public:
     }
     
     // Update student information
-    bool updateStudent(int id) {
+    bool updateStudent(string id) {
         Student* student = searchById(id);
         if (!student) {
             cout << "Error: Student not found!\n";
@@ -161,7 +161,7 @@ public:
         }
         
         // Show update menu
-        int choice = InputHandler::getIntInput("\n1. Update Name\n2. Update Age\n3. Update GPA\nChoice: ");
+        int choice = InputHandler::getIntInput("\n1. Update Name\n2. Update Age\n3. Update GPA\n4. Update Email\n5. Update Department\n6. Update Year of Study\nChoice: ");
         
         switch (choice) {
             case 1:
@@ -169,13 +169,31 @@ public:
                 cout << "Updated!\n";
                 return true;
             case 2:
-                student->setAge(InputHandler::getIntInput("New age: "));
+                student->setAge(InputHandler::getAgeInput("New age: "));
                 cout << "Updated!\n";
                 return true;
             case 3:
                 student->setGpa(InputHandler::getGpaInput("New GPA: "));
                 cout << "Updated!\n";
                 return true;
+            case 4: {
+                string email = InputHandler::getOptionalEmailInput("New email");
+                student->setEmail(email);
+                cout << "Updated!\n";
+                return true;
+            }
+            case 5: {
+                string dept = InputHandler::getOptionalDepartmentInput("New department");
+                student->setDepartment(dept);
+                cout << "Updated!\n";
+                return true;
+            }
+            case 6: {
+                int year = InputHandler::getOptionalYearInput("New year of study");
+                student->setYearOfStudy(year);
+                cout << "Updated!\n";
+                return true;
+            }
             default:
                 cout << "Invalid choice!\n";
                 return false;
@@ -239,7 +257,7 @@ public:
         return !head;
     }
     
-    // Load students from CSV file (format: id,name,age,gpa)
+    // Load students from CSV file (format: id,name,age,gpa,email,dept,year)
     void loadFromCSV(const string& filename) {
         ifstream file(filename);
         if (!file.is_open()) {
@@ -259,12 +277,38 @@ public:
                     continue;
                 }
                 
-                int id = stoi(line.substr(0, pos1));
+                string id = line.substr(0, pos1);
                 string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
                 int age = stoi(line.substr(pos2 + 1, pos3 - pos2 - 1));
-                float gpa = stof(line.substr(pos3 + 1));
+                
+                // Find remaining fields
+                size_t pos4 = line.find(',', pos3 + 1);
+                string gpaStr = (pos4 != string::npos) ? line.substr(pos3 + 1, pos4 - pos3 - 1) : line.substr(pos3 + 1);
+                float gpa = stof(gpaStr);
                 
                 Student* newStudent = new Student(id, name, age, gpa);
+                
+                // Load optional fields if present
+                if (pos4 != string::npos) {
+                    size_t pos5 = line.find(',', pos4 + 1);
+                    string email = (pos5 != string::npos) ? line.substr(pos4 + 1, pos5 - pos4 - 1) : line.substr(pos4 + 1);
+                    if (!email.empty()) newStudent->setEmail(email);
+                    
+                    if (pos5 != string::npos) {
+                        size_t pos6 = line.find(',', pos5 + 1);
+                        string dept = (pos6 != string::npos) ? line.substr(pos5 + 1, pos6 - pos5 - 1) : line.substr(pos5 + 1);
+                        if (!dept.empty()) newStudent->setDepartment(dept);
+                        
+                        if (pos6 != string::npos) {
+                            string yearStr = line.substr(pos6 + 1);
+                            if (!yearStr.empty()) {
+                                int year = stoi(yearStr);
+                                if (year > 0) newStudent->setYearOfStudy(year);
+                            }
+                        }
+                    }
+                }
+                
                 if (!searchById(id)) {
                     newStudent->next = head;
                     head = newStudent;
@@ -291,7 +335,10 @@ public:
             file << current->getId() << ","
                  << current->getName() << ","
                  << current->getAge() << ","
-                 << fixed << setprecision(2) << current->getGpa() << "\n";
+                 << fixed << setprecision(2) << current->getGpa() << ","
+                 << current->getEmail() << ","
+                 << current->getDepartment() << ","
+                 << current->getYearOfStudy() << "\n";
             current = current->next;
         }
         

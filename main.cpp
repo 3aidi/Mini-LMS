@@ -12,32 +12,27 @@ int main() {
     
     while (true) {
         displayMenu();
-        choice = InputHandler::getIntInput("");
+        choice = InputHandler::getIntInput("Enter choice: ");
         
         switch (choice) {
             case 1:
                 addNewStudent(manager);
                 manager.saveToCSV("students.csv");
                 break;
-            
             case 2:
                 deleteStudentById(manager);
                 manager.saveToCSV("students.csv");
                 break;
-            
             case 3:
                 searchStudentById(manager);
                 break;
-            
             case 4:
                 searchStudentByName(manager);
                 break;
-            
             case 5:
                 updateStudentInfo(manager);
                 manager.saveToCSV("students.csv");
                 break;
-            
             case 6:
                 manager.displayAll();
                 break;
