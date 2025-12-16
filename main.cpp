@@ -12,7 +12,7 @@ int main() {
     
     while (true) {
         displayMenu();
-        choice = InputHandler::getIntInput("Enter choice: ");
+        choice = InputHandler::getIntInput("");
         
         switch (choice) {
             case 1:

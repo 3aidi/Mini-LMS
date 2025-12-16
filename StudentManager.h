@@ -88,7 +88,6 @@ public:
         newStudent->next = head;
         head = newStudent;
         
-        cout << "Student added successfully!\n";
         return true;
     }
     
