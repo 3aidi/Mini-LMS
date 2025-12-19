@@ -117,7 +117,7 @@ void advancedSort(StudentManager& manager) {
             manager.sortByName(ascending);
             break;
         case 2:
-            manager.sortByGPA(!ascending);  // GPA is descending by default (highest first)
+            manager.sortByGPA(!ascending);  
             break;
         case 3:
             manager.sortByAge(ascending);
