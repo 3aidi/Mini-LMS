@@ -1,4 +1,6 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 #include "MenuFunctions.h"
 #include "InputHandler.h"
 
@@ -7,6 +9,8 @@ using namespace std;
 int main() {
     StudentManager manager;
     manager.loadFromCSV("students.csv");
+    // Seed the C RNG once per program run for consistent randomness
+    srand(static_cast<unsigned int>(time(0)));
     
     int choice;
     
@@ -40,6 +44,10 @@ int main() {
                 advancedSort(manager);
                 break;
             case 8:
+                generateRandomStudents(manager);
+                manager.saveToCSV("students.csv");
+                break;
+            case 9:
                 manager.saveToCSV("students.csv");
                 cout << "\nThank you for using Student Management System. Goodbye!\n";
                 return 0;

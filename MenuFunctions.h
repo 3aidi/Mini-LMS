@@ -3,6 +3,9 @@
 
 #include "StudentManager.h"
 #include "InputHandler.h"
+#include "RandomStudentGenerator.h"
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -15,7 +18,8 @@ void displayMenu() {
     cout << "5. Update Student Information" << endl;
     cout << "6. Display All Students" << endl;
     cout << "7. Advanced Sort" << endl;
-    cout << "8. Exit" << endl;
+    cout << "8. Generate Random Students (Testing)" << endl;
+    cout << "9. Exit" << endl;
     cout << "=====================================" << endl;
     cout << "Enter your choice: ";
 }
@@ -128,6 +132,40 @@ void advancedSort(StudentManager& manager) {
         default:
             cout << "Invalid choice!\n";
     }
+}
+
+void generateRandomStudents(StudentManager& manager) {
+    cout << "\n--- Generate Random Students ---\n";
+    
+    int count = InputHandler::getIntInput("How many students? (1-100): ");
+    
+    if (count < 1 || count > 100) {
+        cout << "Error: Enter 1-100!\n";
+        return;
+    }
+    
+    int added = 0;
+    
+    for (int i = 0; i < count; i++) {
+        string id = RandomStudentGenerator::generateId(i);
+        if (manager.searchById(id)) continue;
+        
+        string name = RandomStudentGenerator::generateName();
+        int age = RandomStudentGenerator::generateAge();
+        float gpa = RandomStudentGenerator::generateGpa();
+        
+        if (manager.addStudent(id, name, age, gpa)) {
+            Student* s = manager.searchById(id);
+            if (s) {
+                s->setEmail(RandomStudentGenerator::generateEmail(name));
+                s->setDepartment(RandomStudentGenerator::generateDept());
+                s->setYearOfStudy(RandomStudentGenerator::generateYear());
+            }
+            added++;
+        }
+    }
+    
+    cout << "\nGenerated " << added << " students!\n";
 }
 
 #endif
