@@ -11,6 +11,8 @@ class InputValidator {
 public:
     InputValidator() = delete;
 
+    
+
     static bool isValidId(const string& id) {
         if (id.empty() || id.length() > 20) {
             if (id.empty()) cout << "Error: ID cannot be empty!\n";

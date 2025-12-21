@@ -9,6 +9,8 @@ using namespace std;
 int main() {
     StudentManager manager;
     manager.loadFromCSV("students.csv");
+
+    
     srand(time(0));
     
     int choice;
