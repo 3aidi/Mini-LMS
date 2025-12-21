@@ -9,8 +9,7 @@ using namespace std;
 int main() {
     StudentManager manager;
     manager.loadFromCSV("students.csv");
-    // Seed the C RNG once per program run for consistent randomness
-    srand(static_cast<unsigned int>(time(0)));
+    srand(time(0));
     
     int choice;
     
