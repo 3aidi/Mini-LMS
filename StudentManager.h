@@ -361,46 +361,45 @@ public:
         return !head;
     }
     
-    void loadFromCSV(const string& filename) {
-        ifstream file(filename);
-        if (!file.is_open())   return;
-        
-        string line;
-        while (getline(file, line)) {
-            if (line.empty()) continue;
-            
-            size_t pos1 = line.find(',');
-            size_t pos2 = line.find(',', pos1 + 1);
-            size_t pos3 = line.find(',', pos2 + 1);
-            size_t pos4 = line.find(',', pos3 + 1);
+   void loadFromCSV(const string& filename) {
+    ifstream file(filename);
+    if (!file.is_open()) return;
 
-            if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos || pos4 == string::npos) {
-                continue;
-            }
-            
-            string id = line.substr(0, pos1);
-            string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
-            int age = stoi(line.substr(pos2 + 1, pos3 - pos2 - 1));
-            float gpa = stof(line.substr(pos3 + 1, pos4 - pos3 - 1));
-            
-            Student* newStudent = new Student(id, name, age, gpa);
+    string line;
+    while (getline(file, line)) {
+        if (line.empty()) continue;
 
-            
-                size_t pos5 = line.find(',', pos4 + 1);
-                string email = (pos5 != string::npos) ? line.substr(pos4 + 1, pos5 - pos4 - 1) : line.substr(pos4 + 1);
-                if (!email.empty()) newStudent->setEmail(email);
-               
-                if (pos5 != string::npos) {
-                    string dept = line.substr(pos5 + 1);
-                    if (!dept.empty()) newStudent->setDepartment(dept);
-                }
-            newStudent->next = head;
-            head = newStudent;
-        }
-        
-        file.close();
+        stringstream ss(line);
+
+        string id, name, ageStr, gpaStr, email, dept;
+
+        getline(ss, id, ',');
+        getline(ss, name, ',');
+        getline(ss, ageStr, ',');
+        getline(ss, gpaStr, ',');
+        getline(ss, email, ',');   // optional
+        getline(ss, dept);         // optional
+
+        // Basic validation
+        if (id.empty() || name.empty() || ageStr.empty() || gpaStr.empty())
+            continue;
+
+        int age = stoi(ageStr);
+        float gpa = stof(gpaStr);
+
+        Student* newStudent = new Student(id, name, age, gpa);
+
+        if (!email.empty())
+            newStudent->setEmail(email);
+
+        if (!dept.empty())
+            newStudent->setDepartment(dept);
+
+        newStudent->next = head;
+        head = newStudent;
     }
-    
+}
+
     void saveToCSV(const string& filename) {
         ofstream file(filename);
         if (!file.is_open()) {
