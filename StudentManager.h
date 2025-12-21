@@ -6,6 +6,8 @@
 #include <functional>
 #include <fstream>
 #include <iomanip>
+#include <vector>
+#include <cctype>
 
 using namespace std;
 
@@ -136,19 +138,37 @@ public:
             }
             current = current->next;
         }
-        return nullptr;  // Not found
+        return nullptr;  
     }
     
-    // Find a student by their name
-    Student* searchByName(string name) {
+    // Search for students by name (exact or partial, case-insensitive)
+    void searchByNamePartial(string partial) {
+        for (char& c : partial) c = tolower(c);
+        
         Student* current = head;
+        vector<Student*> results;
+        
         while (current) {
-            if (current->getName() == name) {
-                return current;
+            string fullName = current->getName();
+            for (char& c : fullName) c = tolower(c);
+            
+            if (fullName.find(partial) != string::npos) {
+                results.push_back(current);
             }
             current = current->next;
         }
-        return nullptr;  // Not found
+        
+        if (results.empty()) {
+            cout << "\nNo students found with '" << partial << "' in their name.\n";
+            return;
+        }
+        
+        cout << "\n========== SEARCH RESULTS ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "===================================\n";
     }
     
     // Update student information

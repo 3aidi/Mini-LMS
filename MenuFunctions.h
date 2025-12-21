@@ -85,14 +85,8 @@ void searchStudentById(StudentManager& manager) {
 
 void searchStudentByName(StudentManager& manager) {
     cout << "\n--- Search Student by Name ---" << endl;
-    string name = InputHandler::getStringInput("Enter Student Name: ");
-    
-    Student* student = manager.searchByName(name);
-    if (student != nullptr) {
-        student->displayInfo();
-    } else {
-        cout << "Error: Student with name '" << name << "' not found!" << endl;
-    }
+    string name = InputHandler::getNameInput("Enter name (exact or partial, e.g., 'ahmed'): "); 
+    manager.searchByNamePartial(name);
 }
 
 void updateStudentInfo(StudentManager& manager) {
@@ -137,13 +131,7 @@ void advancedSort(StudentManager& manager) {
 void generateRandomStudents(StudentManager& manager) {
     cout << "\n--- Generate Random Students ---\n";
     
-    int count = InputHandler::getIntInput("How many students? (1-100): ");
-    
-    if (count < 1 || count > 100) {
-        cout << "Error: Enter 1-100!\n";
-        return;
-    }
-    
+    int count = InputHandler::getIntInput("How many students? : ");
     int added = 0;
     
     for (int i = 0; i < count; i++) {
@@ -157,7 +145,7 @@ void generateRandomStudents(StudentManager& manager) {
         if (manager.addStudent(id, name, age, gpa)) {
             Student* s = manager.searchById(id);
             if (s) {
-                s->setEmail(RandomStudentGenerator::generateEmail(name));
+                s->setEmail(RandomStudentGenerator::generateEmail(name , id));
                 s->setDepartment(RandomStudentGenerator::generateDept());
                 s->setYearOfStudy(RandomStudentGenerator::generateYear());
             }

@@ -23,12 +23,12 @@ public:
     }
     
     static string generateName() {
-        string firstNames[] = {"Ahmed", "Mohamed", "Ali", "Hassan", "Ibrahim", "Omar", "Youssef", "Karim",
+        string firstNames[] = {"Ahmed", "Mohamed", "Ali", "Hassan", "Ibrahim", "Omar", "Youssef", "Mahmoud",
                               "Fatima", "Aisha", "Noor", "Layla", "Hana", "Dina", "Sama", "Mona",
                               "Amira", "Salma", "Zainab", "Rania", "Mariam", "Heba", "Iman", "Lina"};
         string lastNames[] = {"Ahmed", "Hassan", "Ibrahim", "Mohammed", "Ali", "Omar", "Khalil", "Mansour",
                              "Amin", "Farah", "Rashid", "Samir", "Nasser", "Aziz", "Karim", "Saleh",
-                             "Hamza", "Tariq", "Walid", "Adel", "Jamal", "Raouf", "Sabry", "Eldin"};
+                             "Hamza", "Tariq", "Walid", "Adel", "Jamal", "Raouf", "Sabry", "Elaidi"};
         return firstNames[rand() % 24] + " " + lastNames[rand() % 24];
     }
     
@@ -40,13 +40,10 @@ public:
         return randFloat(0.0f, 4.0f);
     }
     
-    static string generateEmail(string name) {
-        string email = name;
-        for (char& c : email) {
-            c = tolower(c);
-            if (c == ' ') c = '.';
-        }
-        return email + "@ksiu.edu.eg";
+    static string generateEmail(string name, string id) {
+        int spacePos = name.find(' ');
+        string firstName = name.substr(0, spacePos);
+        return firstName + id + "@ksiu.edu.eg";
     }
     
     static string generateDept() {
