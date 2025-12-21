@@ -29,13 +29,6 @@ public:
         }
     }
 
-    static float getFloatInput(const string& prompt) {
-        while (true) {
-            string input = getStringInput(prompt);
-            if (InputValidator::isValidDecimal(input)) return stof(input);
-        }
-    }
-
     static string getIdInput(const string& prompt) {
         while (true) {
             string  id = getStringInput(prompt);
@@ -52,7 +45,7 @@ public:
 
     static float getGpaInput(const string& prompt) {
         while (true) {
-            float gpa = getFloatInput(prompt);
+            float gpa = (float) getIntInput(prompt);
             if (InputValidator::isValidGpa(gpa)) return gpa;
         }
     }
@@ -64,17 +57,18 @@ public:
         }
     }
 
-    // Optional inputs
     static string getOptionalEmailInput(const string& prompt) {
         while (true) {
-            string input = getStringInput(prompt + " (press Enter to skip): ");
-            if (input.empty() || InputValidator::isValidEmail(input)) return input;
+            string email = getStringInput(prompt + " (press Enter to skip): ");
+            if (email.empty() || InputValidator::isValidEmail(email)) return email;
         }
     }
     
     static string getOptionalDepartmentInput(const string& prompt) {
-        string input = getStringInput(prompt + " (press Enter to skip): ");
-        return input;
+        while(true) {
+            string department = getStringInput(prompt + " (press Enter to skip): ");
+            if (department.empty() || InputValidator::isValidName(department)) return department;
+        }
     }
     
 

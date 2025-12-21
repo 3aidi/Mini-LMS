@@ -1,10 +1,9 @@
 #ifndef INPUT_VALIDATOR_H
 #define INPUT_VALIDATOR_H
 
-#include <string>
 #include <iostream>
-#include <cctype>
-#include "StudentManager.h"
+#include <string>
+#include "StudentManager.h"  
 
 using namespace std;
 
@@ -12,25 +11,9 @@ class InputValidator {
 public:
     InputValidator() = delete;
 
-    static bool isValidId(const string& id) {
-        if (id.empty() || id.length() > 20) {
-            if (id.empty()) cout << "Error: ID cannot be empty!\n";
-            else cout << "Error: ID is too long (max 20 digits)!\n";
-            return false;
-        }
-        for (char c : id) {
-            if (!isdigit(c)) {
-                cout << "Error: ID must contain only numbers!\n";
-                return false;
-            }
-        }
-        return true;
-    }
-
     static bool isNumeric(const string& input) {
-        if (input.empty() || input.length() > 10) {
-            if (input.empty()) cout << "Error: Input cannot be empty!\n";
-            else cout << "Error: Number is too long (max 10 digits)!\n";
+        if (input.empty() ) {
+            cout << "Error: Input cannot be empty!\n";
             return false;
         }
         for (char c : input) {
@@ -39,6 +22,22 @@ public:
                 return false;
             }
         }
+        return true;
+    }
+
+    static bool isValidId(const string& id) {    
+        if (id.empty() ) {
+            cout << "Error: ID cannot be empty!\n";
+            return false;
+        }
+        if(!isNumeric(id)) {
+            return false;
+        }
+        if(StudentManager::searchById(id)) {
+            cout << "Error: This ID is reserved and cannot be used!\n";
+            return false;
+        }
+        
         return true;
     }
 
@@ -56,11 +55,7 @@ public:
 
     static bool isValidEmail(const string& email) {
         if (email.empty()) return true;
-        if (email.length() > 100) {
-            cout << "Error: Email is too long (max 100 characters)!\n";
-            return false;
-        }
-        
+
         size_t atPos = email.find('@');
         if (atPos == string::npos || atPos == 0) {
             cout << "Error: Email must contain '@' at valid position!\n";
@@ -83,12 +78,6 @@ public:
     }
 
     static bool isValidName(const string& name) {
-        if (name.empty() || name.length() > 100) {
-            if (name.empty()) cout << "Error: Name cannot be empty!\n";
-            else cout << "Error: Name is too long (max 100 characters)!\n";
-            return false;
-        }
-        
         if (name[0] == ' ' || name[0] == '-' || 
             name[name.length()-1] == ' ' || name[name.length()-1] == '-') {
             cout << "Error: Name cannot start or end with spaces or hyphens!\n";
@@ -110,38 +99,6 @@ public:
             } else {
                 spaces = 0;
             }
-        }
-        return true;
-    }
-
-    static bool isValidDecimal(const string& input) {
-        if (input.empty() || input.length() > 15) {
-            if (input.empty()) cout << "Error: Input cannot be empty!\n";
-            else cout << "Error: Number is too long!\n";
-            return false;
-        }
-        
-        bool hasDecimal = false;
-        bool hasDigit = false;
-        int i = 0;
-        
-        if (input[0] == '-') i = 1;
-        
-        for (; i < (int)input.length(); i++) {
-            char c = input[i];
-            if (isdigit(c)) {
-                hasDigit = true;
-            } else if (c == '.' && !hasDecimal) {
-                hasDecimal = true;
-            } else {
-                cout << "Error: Input must be a valid decimal number (e.g., 3.75)!\n";
-                return false;
-            }
-        }
-        
-        if (!hasDigit) {
-            cout << "Error: Input must contain at least one digit!\n";
-            return false;
         }
         return true;
     }

@@ -2,6 +2,7 @@
 #define STUDENT_MANAGER_H
 
 #include "student.h"
+#include "InputValidator.h"
 #include "InputHandler.h"
 #include <functional>
 #include <fstream>
@@ -13,7 +14,7 @@ using namespace std;
 
 class StudentManager {
 private:
-    Student* head;
+    static Student* head;  // <-- Changed to static
     
     void swapNodes(Student* prev, Student* node1) {
         if (!node1 || !node1->next) return;
@@ -31,10 +32,8 @@ private:
         node2->next = node1;
     }
 
-
-
 public:
-    StudentManager() : head(nullptr) {}
+    StudentManager() {}
     
     ~StudentManager() {
         while (head) {
@@ -45,13 +44,6 @@ public:
     }
     
     bool addStudent(string id, string name, int age, float gpa) {
-        // Check if ID already exists
-        if (searchById(id)) {
-            cout << "Error: ID already exists!\n";
-            return false;
-        }
-        
-        // Create new student and add to front
         Student* newStudent = new Student(id, name, age, gpa);
         newStudent->next = head;
         head = newStudent;
@@ -60,7 +52,6 @@ public:
     }
     
     bool deleteStudent(string id) {
-        // Check if list is empty
         if (!head) {
             cout << "Error: List is empty!\n";
             return false;
@@ -94,7 +85,7 @@ public:
         return false;
     }
     
-    Student* searchById(string id) {
+    static Student* searchById(string id) {
         Student* current = head;
         while (current) {
             if (current->getId() == id) {
@@ -159,14 +150,12 @@ public:
                 cout << "Updated!\n";
                 return true;
             case 4: {
-                string email = InputHandler::getOptionalEmailInput("New email");
-                student->setEmail(email);
+                student->setEmail(InputHandler::getOptionalEmailInput("New email"));
                 cout << "Updated!\n";
                 return true;
             }
             case 5: {
-                string dept = InputHandler::getOptionalDepartmentInput("New department");
-                student->setDepartment(dept);
+                student->setDepartment(InputHandler::getOptionalDepartmentInput("New department"));
                 cout << "Updated!\n";
                 return true;
             }
@@ -256,20 +245,8 @@ public:
             
             while (current->next) {
                 bool needSwap = false;
-                
-                if (descending) {
-                    // For highest to lowest: swap if current GPA is less than next GPA
-                    if (current->getGpa() < current->next->getGpa()) {
-                        needSwap = true;
-                    }
-                } else {
-                    // For lowest to highest: swap if current GPA is greater than next GPA
-                    if (current->getGpa() > current->next->getGpa()) {
-                        needSwap = true;
-                    }
-                }
-                
-                if (needSwap) {
+
+                if (current->getGpa() < current->next->getGpa()) {
                     swapNodes(prev, current);
                     swapped = true;
                     if (prev) {
@@ -397,43 +374,30 @@ public:
             size_t pos1 = line.find(',');
             size_t pos2 = line.find(',', pos1 + 1);
             size_t pos3 = line.find(',', pos2 + 1);
-            
-            if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos) {
+            size_t pos4 = line.find(',', pos3 + 1);
+
+            if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos || pos4 == string::npos) {
                 continue;
             }
             
             string id = line.substr(0, pos1);
             string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
-            string ageStr = line.substr(pos2 + 1, pos3 - pos2 - 1);
-            if (!InputValidator::isNumeric(ageStr)) {
-                continue;
-            }
-            int age = stoi(ageStr);
-            size_t pos4 = line.find(',', pos3 + 1);
-            string gpaStr = (pos4 != string::npos) ? line.substr(pos3 + 1, pos4 - pos3 - 1) : line.substr(pos3 + 1);
-            if (!InputValidator::isValidDecimal(gpaStr)) {
-                continue;
-            }
-            float gpa = stof(gpaStr);
-            if (!InputValidator::isValidGpa(gpa)) {
-                continue;
-            }
+            int age = stoi(line.substr(pos2 + 1, pos3 - pos2 - 1));
+            float gpa = stof(line.substr(pos3 + 1, pos4 - pos3 - 1));
             
             Student* newStudent = new Student(id, name, age, gpa);
 
-            if (pos4 != string::npos) {
+            
                 size_t pos5 = line.find(',', pos4 + 1);
                 string email = (pos5 != string::npos) ? line.substr(pos4 + 1, pos5 - pos4 - 1) : line.substr(pos4 + 1);
                 if (!email.empty()) newStudent->setEmail(email);
                
-            }
-            
-            if (!searchById(id)) {
-                newStudent->next = head;
-                head = newStudent;
-            } else {
-                delete newStudent;
-            }
+                if (pos5 != string::npos) {
+                    string dept = line.substr(pos5 + 1);
+                    if (!dept.empty()) newStudent->setDepartment(dept);
+                }
+            newStudent->next = head;
+            head = newStudent;
         }
         
         file.close();
@@ -634,5 +598,7 @@ public:
         cout << "====================================\n";
     }
 };
+
+Student* StudentManager::head = nullptr;
 
 #endif

@@ -19,7 +19,7 @@ void displayMenu() {
     cout << "6. Display All Students" << endl;
     cout << "7. Advanced Sort" << endl;
     cout << "8. Filter Students" << endl;
-    cout << "9. Generate Random Students (Testing)" << endl;
+    cout << "9. Generate Random Students" << endl;
     cout << "10. Exit" << endl;
     cout << "=====================================" << endl;
     cout << "Enter your choice: ";
@@ -28,35 +28,22 @@ void displayMenu() {
 void addNewStudent(StudentManager& manager) {
     cout << "\n--- Add New Student ---\n";
     
-    string id;
-    bool idExists = true;
-    while (idExists) {
-        id = InputHandler::getIdInput("Enter Student ID: ");
-        if (manager.searchById(id)) {
-            cout << "Error: ID already exists! Please try a different ID.\n";
-            idExists = true;
-        } else {
-            idExists = false;
-        }
-    }
-    
+    string id = InputHandler::getIdInput("Enter Student ID: ");
     string name = InputHandler::getNameInput("Enter Student Name: ");
     int age = InputHandler::getAgeInput("Enter Student Age: ");
     float gpa = InputHandler::getGpaInput("Enter Student GPA: ");
+
+    manager.addStudent(id, name, age, gpa);
     
-    bool success = manager.addStudent(id, name, age, gpa);
-    
-    if (success) {
-        cout << "\n--- Optional Fields ---\n";
-        string email = InputHandler::getOptionalEmailInput("Enter Email");
-        string dept = InputHandler::getOptionalDepartmentInput("Enter Department");
+    cout << "\n--- Optional Fields ---\n";
+    string email = InputHandler::getOptionalEmailInput("Enter Email");
+    string dept = InputHandler::getOptionalDepartmentInput("Enter Department");
         
-        Student* student = manager.searchById(id);
-        if (student) {
-            if (!email.empty()) student->setEmail(email);
-            if (!dept.empty()) student->setDepartment(dept);
-        }
-    }
+    Student* student = manager.searchById(id);
+    student->setEmail(email);
+    student->setDepartment(dept);
+    cout << "\nStudent added successfully!\n";
+   
 }
 
 void deleteStudentById(StudentManager& manager) {
@@ -84,7 +71,7 @@ void searchStudentById(StudentManager& manager) {
 
 void searchStudentByName(StudentManager& manager) {
     cout << "\n--- Search Student by Name ---" << endl;
-    string name = InputHandler::getNameInput("Enter name (exact or partial, e.g., 'ahmed'): "); 
+    string name = InputHandler::getNameInput("Enter name (exact or partial): "); 
     manager.searchByNamePartial(name);
 }
 
@@ -146,7 +133,6 @@ void generateRandomStudents(StudentManager& manager) {
             if (s) {
                 s->setEmail(RandomStudentGenerator::generateEmail(name , id));
                 s->setDepartment(RandomStudentGenerator::generateDept());
-                s->setYearOfStudy(RandomStudentGenerator::generateYear());
             }
             added++;
         }
