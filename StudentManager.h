@@ -140,9 +140,11 @@ public:
             cout << "Error: Student not found!\n";
             return false;
         }
-        
-        int choice = InputHandler::getIntInput("\n1. Update Name\n2. Update Age\n3. Update GPA\n4. Update Email\n5. Update Department\n6. Update Year of Study\nChoice: ");
-        
+
+        int choice = InputHandler::getIntInput(
+            "\n1. Update Name\n2. Update Age\n3. Update GPA\n4. Update Email\n5. Update Department\nChoice: "
+        );
+
         switch (choice) {
             case 1:
                 student->setName(InputHandler::getNameInput("New name: "));
@@ -165,12 +167,6 @@ public:
             case 5: {
                 string dept = InputHandler::getOptionalDepartmentInput("New department");
                 student->setDepartment(dept);
-                cout << "Updated!\n";
-                return true;
-            }
-            case 6: {
-                int year = InputHandler::getOptionalYearInput("New year of study");
-                student->setYearOfStudy(year);
                 cout << "Updated!\n";
                 return true;
             }
@@ -398,53 +394,45 @@ public:
         while (getline(file, line)) {
             if (line.empty()) continue;
             
-            try {
-                size_t pos1 = line.find(',');
-                size_t pos2 = line.find(',', pos1 + 1);
-                size_t pos3 = line.find(',', pos2 + 1);
-                
-                if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos) {
-                    continue;
-                }
-                
-                string id = line.substr(0, pos1);
-                string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
-                int age = stoi(line.substr(pos2 + 1, pos3 - pos2 - 1));
-                
-                size_t pos4 = line.find(',', pos3 + 1);
-                string gpaStr = (pos4 != string::npos) ? line.substr(pos3 + 1, pos4 - pos3 - 1) : line.substr(pos3 + 1);
-                float gpa = stof(gpaStr);
-                
-                Student* newStudent = new Student(id, name, age, gpa);
-                
-                if (pos4 != string::npos) {
-                    size_t pos5 = line.find(',', pos4 + 1);
-                    string email = (pos5 != string::npos) ? line.substr(pos4 + 1, pos5 - pos4 - 1) : line.substr(pos4 + 1);
-                    if (!email.empty()) newStudent->setEmail(email);
-                    
-                    if (pos5 != string::npos) {
-                        size_t pos6 = line.find(',', pos5 + 1);
-                        string dept = (pos6 != string::npos) ? line.substr(pos5 + 1, pos6 - pos5 - 1) : line.substr(pos5 + 1);
-                        if (!dept.empty()) newStudent->setDepartment(dept);
-                        
-                        if (pos6 != string::npos) {
-                            string yearStr = line.substr(pos6 + 1);
-                            if (!yearStr.empty()) {
-                                int year = stoi(yearStr);
-                                if (year > 0) newStudent->setYearOfStudy(year);
-                            }
-                        }
-                    }
-                }
-                
-                if (!searchById(id)) {
-                    newStudent->next = head;
-                    head = newStudent;
-                } else {
-                    delete newStudent;
-                }
-            } catch (...) {
+            size_t pos1 = line.find(',');
+            size_t pos2 = line.find(',', pos1 + 1);
+            size_t pos3 = line.find(',', pos2 + 1);
+            
+            if (pos1 == string::npos || pos2 == string::npos || pos3 == string::npos) {
                 continue;
+            }
+            
+            string id = line.substr(0, pos1);
+            string name = line.substr(pos1 + 1, pos2 - pos1 - 1);
+            string ageStr = line.substr(pos2 + 1, pos3 - pos2 - 1);
+            if (!InputValidator::isNumeric(ageStr)) {
+                continue;
+            }
+            int age = stoi(ageStr);
+            size_t pos4 = line.find(',', pos3 + 1);
+            string gpaStr = (pos4 != string::npos) ? line.substr(pos3 + 1, pos4 - pos3 - 1) : line.substr(pos3 + 1);
+            if (!InputValidator::isValidDecimal(gpaStr)) {
+                continue;
+            }
+            float gpa = stof(gpaStr);
+            if (!InputValidator::isValidGpa(gpa)) {
+                continue;
+            }
+            
+            Student* newStudent = new Student(id, name, age, gpa);
+
+            if (pos4 != string::npos) {
+                size_t pos5 = line.find(',', pos4 + 1);
+                string email = (pos5 != string::npos) ? line.substr(pos4 + 1, pos5 - pos4 - 1) : line.substr(pos4 + 1);
+                if (!email.empty()) newStudent->setEmail(email);
+               
+            }
+            
+            if (!searchById(id)) {
+                newStudent->next = head;
+                head = newStudent;
+            } else {
+                delete newStudent;
             }
         }
         
@@ -464,8 +452,7 @@ public:
                  << current->getAge() << ","
                  << fixed << setprecision(2) << current->getGpa() << ","
                  << current->getEmail() << ","
-                 << current->getDepartment() << ","
-                 << current->getYearOfStudy() << "\n";
+                 << current->getDepartment() << " \n";
             current = current->next;
         }
         

@@ -4,14 +4,13 @@
 #include <string>
 #include <iostream>
 #include <cctype>
+#include "StudentManager.h"
 
 using namespace std;
 
 class InputValidator {
 public:
     InputValidator() = delete;
-
-    
 
     static bool isValidId(const string& id) {
         if (id.empty() || id.length() > 20) {
@@ -81,12 +80,6 @@ public:
             }
         }
         return true;
-    }
-
-    static bool isValidYear(int year) {
-        if (year == 0 || (year >= 1 && year <= 7)) return true;
-        cout << "Error: Year of study must be between 1 and 7!\n";
-        return false;
     }
 
     static bool isValidName(const string& name) {

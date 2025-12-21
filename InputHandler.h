@@ -1,4 +1,4 @@
-#ifndef INPUT_HANDLER_H
+﻿#ifndef INPUT_HANDLER_H
 #define INPUT_HANDLER_H
 
 #include <string>
@@ -14,6 +14,7 @@ private:
     InputHandler() = delete;
 
 public:
+
     static string getStringInput(const string& prompt) {
         cout << prompt;
         string input;
@@ -21,28 +22,20 @@ public:
         return input;
     }
 
-    static string getNameInput(const string& prompt) {
-        while (true) {
-            string input = getStringInput(prompt);
-            if (InputValidator::isValidName(input)) return input;
-        }
-    }
-
     static int getIntInput(const string& prompt) {
         while (true) {
             string input = getStringInput(prompt);
-            if (InputValidator::isNumeric(input)) {
-                try {
-                    return stoi(input);
-                } catch (const out_of_range&) {
-                    cout << "Error: Number is out of valid range!\n";
-                } catch (const invalid_argument&) {
-                    cout << "Error: Invalid integer format!\n";
-                }
-            }
+            if (InputValidator::isNumeric(input)) return stoi(input);
         }
     }
-    
+
+    static float getFloatInput(const string& prompt) {
+        while (true) {
+            string input = getStringInput(prompt);
+            if (InputValidator::isValidDecimal(input)) return stof(input);
+        }
+    }
+
     static string getIdInput(const string& prompt) {
         while (true) {
             string  id = getStringInput(prompt);
@@ -50,23 +43,10 @@ public:
         }
     }
 
-    static float getFloatInput(const string& prompt) {
+    static string getNameInput(const string& prompt) {
         while (true) {
             string input = getStringInput(prompt);
-            if (!InputValidator::isValidDecimal(input)) continue;
-            
-            try {
-                float value = stof(input);
-                if (isnan(value) || isinf(value)) {
-                    cout << "Error: Number results in invalid float value!\n";
-                    continue;
-                }
-                return value;
-            } catch (const out_of_range&) {
-                cout << "Error: Number is out of valid range!\n";
-            } catch (const invalid_argument&) {
-                cout << "Error: Invalid number format!\n";
-            }
+            if (InputValidator::isValidName(input)) return input;
         }
     }
 
@@ -83,7 +63,8 @@ public:
             if (InputValidator::isValidAge(age)) return age;
         }
     }
-    
+
+    // Optional inputs
     static string getOptionalEmailInput(const string& prompt) {
         while (true) {
             string input = getStringInput(prompt + " (press Enter to skip): ");
@@ -93,30 +74,10 @@ public:
     
     static string getOptionalDepartmentInput(const string& prompt) {
         string input = getStringInput(prompt + " (press Enter to skip): ");
-        if (input.length() > 50) {
-            cout << "Warning: Department name truncated to 50 characters.\n";
-            return input.substr(0, 50);
-        }
         return input;
     }
     
-    static int getOptionalYearInput(const string& prompt) {
-        while (true) {
-            string input = getStringInput(prompt + " (1-7, or 0 to skip): ");
-            if (input.empty() || input == "0") return 0;
-            
-            if (InputValidator::isNumeric(input)) {
-                try {
-                    int year = stoi(input);
-                    if (InputValidator::isValidYear(year)) return year;
-                } catch (const out_of_range&) {
-                    cout << "Error: Number out of range!\n";
-                } catch (const invalid_argument&) {
-                    cout << "Error: Invalid number!\n";
-                }
-            }
-        }
-    }
+
 };
 
 #endif

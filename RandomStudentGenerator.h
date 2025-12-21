@@ -50,10 +50,6 @@ public:
         string depts[] = {"CS", "Engineering", "CE", "Medicine", "Dentistry", "Pharmacy", "Law", "Business", "Arts", "Science"};
         return depts[rand() % 10];
     }
-    
-    static int generateYear() {
-        return randInt(1, 4);
-    }
 };
 
 #endif

@@ -50,13 +50,11 @@ void addNewStudent(StudentManager& manager) {
         cout << "\n--- Optional Fields ---\n";
         string email = InputHandler::getOptionalEmailInput("Enter Email");
         string dept = InputHandler::getOptionalDepartmentInput("Enter Department");
-        int year = InputHandler::getOptionalYearInput("Enter Year of Study");
         
         Student* student = manager.searchById(id);
         if (student) {
             if (!email.empty()) student->setEmail(email);
             if (!dept.empty()) student->setDepartment(dept);
-            if (year > 0) student->setYearOfStudy(year);
         }
     }
 }
