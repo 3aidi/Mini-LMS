@@ -18,8 +18,9 @@ void displayMenu() {
     cout << "5. Update Student Information" << endl;
     cout << "6. Display All Students" << endl;
     cout << "7. Advanced Sort" << endl;
-    cout << "8. Generate Random Students (Testing)" << endl;
-    cout << "9. Exit" << endl;
+    cout << "8. Filter Students" << endl;
+    cout << "9. Generate Random Students (Testing)" << endl;
+    cout << "10. Exit" << endl;
     cout << "=====================================" << endl;
     cout << "Enter your choice: ";
 }
@@ -154,6 +155,68 @@ void generateRandomStudents(StudentManager& manager) {
     }
     
     cout << "\nGenerated " << added << " students!\n";
+}
+
+void filterStudents(StudentManager& manager) {
+    cout << "\n===== FILTER OPTIONS =====" << endl;
+    cout << "1. Filter by GPA Range" << endl;
+    cout << "2. Filter by Minimum GPA" << endl;
+    cout << "3. Filter by Maximum GPA" << endl;
+    cout << "4. Filter by Age Range" << endl;
+    cout << "5. Filter by Minimum Age" << endl;
+    cout << "6. Filter by Maximum Age" << endl;
+    cout << "=========================" << endl;
+    
+    int choice = InputHandler::getIntInput("Choose filter option: ");
+    
+    switch (choice) {
+        case 1: {
+            float minGpa = InputHandler::getGpaInput("Enter minimum GPA: ");
+            float maxGpa = InputHandler::getGpaInput("Enter maximum GPA: ");
+            
+            if (minGpa > maxGpa) {
+                cout << "Error: Minimum GPA cannot be greater than maximum GPA!\n";
+                break;
+            }
+            
+            manager.filterByGpaRange(minGpa, maxGpa);
+            break;
+        }
+        case 2: {
+            float minGpa = InputHandler::getGpaInput("Enter minimum GPA: ");
+            manager.filterByMinGpa(minGpa);
+            break;
+        }
+        case 3: {
+            float maxGpa = InputHandler::getGpaInput("Enter maximum GPA: ");
+            manager.filterByMaxGpa(maxGpa);
+            break;
+        }
+        case 4: {
+            int minAge = InputHandler::getAgeInput("Enter minimum age: ");
+            int maxAge = InputHandler::getAgeInput("Enter maximum age: ");
+            
+            if (minAge > maxAge) {
+                cout << "Error: Minimum age cannot be greater than maximum age!\n";
+                break;
+            }
+            
+            manager.filterByAgeRange(minAge, maxAge);
+            break;
+        }
+        case 5: {
+            int minAge = InputHandler::getAgeInput("Enter minimum age: ");
+            manager.filterByMinAge(minAge);
+            break;
+        }
+        case 6: {
+            int maxAge = InputHandler::getAgeInput("Enter maximum age: ");
+            manager.filterByMaxAge(maxAge);
+            break;
+        }
+        default:
+            cout << "Invalid choice!\n";
+    }
 }
 
 #endif

@@ -363,6 +363,187 @@ public:
         
         file.close();
     }
+
+    // Filter students by GPA range
+    void filterByGpaRange(float minGpa, float maxGpa) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getGpa() >= minGpa && current->getGpa() <= maxGpa) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with GPA between " << fixed << setprecision(2) 
+                 << minGpa << " and " << maxGpa << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (GPA: " << minGpa << " - " << maxGpa << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
+
+    // Filter students by minimum GPA
+    void filterByMinGpa(float minGpa) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getGpa() >= minGpa) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with GPA >= " << fixed << setprecision(2) << minGpa << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (GPA >= " << minGpa << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
+
+    // Filter students by maximum GPA
+    void filterByMaxGpa(float maxGpa) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getGpa() <= maxGpa) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with GPA <= " << fixed << setprecision(2) << maxGpa << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (GPA <= " << maxGpa << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
+
+    // Filter students by age range
+    void filterByAgeRange(int minAge, int maxAge) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getAge() >= minAge && current->getAge() <= maxAge) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with age between " << minAge << " and " << maxAge << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (Age: " << minAge << " - " << maxAge << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
+
+    // Filter students by minimum age
+    void filterByMinAge(int minAge) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getAge() >= minAge) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with age >= " << minAge << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (Age >= " << minAge << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
+
+    // Filter students by maximum age
+    void filterByMaxAge(int maxAge) {
+        if (!head) {
+            cout << "Error: List is empty!\n";
+            return;
+        }
+
+        vector<Student*> results;
+        Student* current = head;
+
+        while (current) {
+            if (current->getAge() <= maxAge) {
+                results.push_back(current);
+            }
+            current = current->next;
+        }
+
+        if (results.empty()) {
+            cout << "\nNo students found with age <= " << maxAge << ".\n";
+            return;
+        }
+
+        cout << "\n========== FILTER RESULTS (Age <= " << maxAge << ") ==========\n";
+        cout << "Found " << results.size() << " student(s):\n";
+        for (Student* s : results) {
+            s->displayInfo();
+        }
+        cout << "====================================\n";
+    }
 };
 
 #endif

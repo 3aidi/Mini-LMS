@@ -44,10 +44,13 @@ int main() {
                 advancedSort(manager);
                 break;
             case 8:
+                filterStudents(manager);
+                break;
+            case 9:
                 generateRandomStudents(manager);
                 manager.saveToCSV("students.csv");
                 break;
-            case 9:
+            case 10:
                 manager.saveToCSV("students.csv");
                 cout << "\nThank you for using Student Management System. Goodbye!\n";
                 return 0;
