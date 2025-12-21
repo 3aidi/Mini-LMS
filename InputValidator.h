@@ -3,9 +3,10 @@
 
 #include <iostream>
 #include <string>
-#include "StudentManager.h"  
 
 using namespace std;
+
+class StudentManager;
 
 class InputValidator {
 public:
@@ -92,7 +93,7 @@ public:
             }
             if (c == ' ') {
                 spaces++;
-                if (spaces > 2) {
+                if (spaces > 1) {
                     cout << "Error: Too many consecutive spaces in name!\n";
                     return false;
                 }

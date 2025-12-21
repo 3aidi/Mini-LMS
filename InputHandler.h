@@ -45,8 +45,13 @@ public:
 
     static float getGpaInput(const string& prompt) {
         while (true) {
-            float gpa = (float) getIntInput(prompt);
-            if (InputValidator::isValidGpa(gpa)) return gpa;
+            string input = getStringInput(prompt);
+            try {
+                float gpa = stof(input);
+                if (InputValidator::isValidGpa(gpa)) return gpa;
+            } catch (...) {
+                cout << "Error: Invalid number format! Please enter a decimal number (e.g., 3.75)\n";
+            }
         }
     }
     
