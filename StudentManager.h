@@ -363,9 +363,7 @@ public:
     
     void loadFromCSV(const string& filename) {
         ifstream file(filename);
-        if (!file.is_open()) {
-            return;
-        }
+        if (!file.is_open())   return;
         
         string line;
         while (getline(file, line)) {
