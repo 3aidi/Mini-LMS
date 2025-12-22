@@ -133,7 +133,7 @@ public:
         }
 
         int choice = InputHandler::getIntInput(
-            "\n1. Update Name\n2. Update Age\n3. Update GPA\n4. Update Email\n5. Update Department\nChoice: "
+            "\n1. Update Name\n2. Update Age\n3. Update GPA\n4. Update Email\n5. Update Department\n6. Cancel\nChoice: "
         );
 
         switch (choice) {
@@ -159,6 +159,9 @@ public:
                 cout << "Updated!\n";
                 return true;
             }
+            case 6:
+                cout << "Update cancelled.\n";
+                return false;
             default:
                 cout << "Invalid choice!\n";
                 return false;

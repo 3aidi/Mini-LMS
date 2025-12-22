@@ -97,12 +97,28 @@ void advancedSort(StudentManager& manager) {
     cout << "2. Sort by GPA" << endl;
     cout << "3. Sort by Age" << endl;
     cout << "4. Sort by ID" << endl;
+    cout << "5. Back to Main Menu" << endl;
     cout << "========================" << endl;
     
     int field = InputHandler::getIntInput("Choose field to sort by: ");
     
-    cout << "\n1. Ascending  2. Descending\n";
+    if (field == 5) {
+        cout << "Returning to main menu...\n";
+        return;
+    }
+    
+    if (field < 1 || field > 4) {
+        cout << "Invalid choice!\n";
+        return;
+    }
+    
+    cout << "\n1. Ascending  2. Descending  3. Cancel\n";
     int order = InputHandler::getIntInput("Choose sort order: ");
+    
+    if (order == 3) {
+        cout << "Sort cancelled.\n";
+        return;
+    }
     
     bool ascending = (order == 1);
     
@@ -119,8 +135,6 @@ void advancedSort(StudentManager& manager) {
         case 4:
             manager.sortByID(ascending);
             break;
-        default:
-            cout << "Invalid choice!\n";
     }
 }
 
@@ -159,9 +173,15 @@ void filterStudents(StudentManager& manager) {
     cout << "4. Filter by Age Range" << endl;
     cout << "5. Filter by Minimum Age" << endl;
     cout << "6. Filter by Maximum Age" << endl;
+    cout << "7. Back to Main Menu" << endl;
     cout << "=========================" << endl;
     
     int choice = InputHandler::getIntInput("Choose filter option: ");
+    
+    if (choice == 7) {
+        cout << "Returning to main menu...\n";
+        return;
+    }
     
     switch (choice) {
         case 1: {
