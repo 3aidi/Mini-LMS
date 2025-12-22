@@ -9,6 +9,9 @@
 
 using namespace std;
 
+// Forward declaration
+class StudentManager;
+
 class InputHandler {
 private:
     InputHandler() = delete;
@@ -29,12 +32,7 @@ public:
         }
     }
 
-    static string getIdInput(const string& prompt) {
-        while (true) {
-            string  id = getStringInput(prompt);
-            if (InputValidator::isValidId(id)) return id;
-        }
-    }
+    static string getIdInput(const string& prompt);
 
     static string getNameInput(const string& prompt) {
         while (true) {

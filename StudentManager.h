@@ -598,4 +598,19 @@ public:
 
 Student* StudentManager::head = nullptr;
 
+// InputHandler::getIdInput implementation (defined here after StudentManager is complete)
+string InputHandler::getIdInput(const string& prompt) {
+    while (true) {
+        string id = InputHandler::getStringInput(prompt);
+        if (InputValidator::isValidId(id)) {
+            // Check if ID is already in use
+            if (StudentManager::searchById(id)) {
+                cout << "Error: This ID is reserved and cannot be used!\n";
+                continue;
+            }
+            return id;
+        }
+    }
+}
+
 #endif
