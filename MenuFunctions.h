@@ -29,7 +29,16 @@ void displayMenu() {
 void addNewStudent(StudentManager& manager) {
     cout << "\n--- Add New Student ---\n";
     
-    string id = InputHandler::getIdInput("Enter Student ID: ");
+    string id;
+    while (true) {
+        id = InputHandler::getIdInput("Enter Student ID: ");
+        if (manager.searchById(id)) {
+            cout << "Error: This ID is already in use!\n";
+            continue;
+        }
+        break;
+    }
+    
     string name = InputHandler::getNameInput("Enter Student Name: ");
     int age = InputHandler::getAgeInput("Enter Student Age: ");
     float gpa = InputHandler::getGpaInput("Enter Student GPA: ");

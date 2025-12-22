@@ -43,8 +43,8 @@ public:
     }
 
     static bool isValidAge(int age) {
-        if (age > 0 && age < 100) return true;
-        cout << "Error: Age must be between 1 and 99!\n";
+        if (age > 0 && age < 31) return true;
+        cout << "Error: Age must be between 1 and 30!\n";
         return false;
     }
 

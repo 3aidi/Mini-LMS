@@ -48,15 +48,15 @@ HOW TO USE
 
 INPUT VALIDATION RULES
 ----------------------
-✓ Student ID: Numeric, unique, max 20 digits, cannot be empty
+✓ Student ID: Numeric, unique (checked only during add), max 20 digits, cannot be empty
 ✓ Name: Letters/spaces/hyphens only, no leading/trailing spaces or hyphens,
-        max 2 consecutive spaces, max 100 characters
-✓ Age: Integer between 1-99
+        no consecutive spaces, max 100 characters
+✓ Age: Integer between 1-30
 ✓ GPA: Decimal between 0.0-4.0
 ✓ Email: Must contain @ and . in valid positions, alphanumeric + @.-_
          Max 100 characters, optional (can be empty)
-✓ Department: Any text, max 100 characters, optional
-✓ Grades: Up to 5 individual grades per student
+✓ Department: Letters/spaces/hyphens only (same rules as Name), optional
+✓ Grades: Up to 5 individual grades per student (0.0-100.0)
 
 PROJECT STRUCTURE
 -----------------
@@ -65,22 +65,24 @@ StudentManager.h      - Linked list manager (add, delete, search, sort, filter, 
 student.h             - Student class with data members and display methods
 MenuFunctions.h       - Menu operations and user interface helpers
 InputHandler.h        - Input collection with integrated validation
-InputValidator.h      - Input validation rules (declaration)
-InputValidator.cpp    - Input validation implementation
+InputValidator.h      - Input validation rules (header-only implementation)
+RandomStudentGenerator.h - Random student data generation utility
 students.csv          - Persistent storage file (auto-created)
-Apex.cbp              - Code::Blocks project file
 README.txt            - This documentation file
+Student_Management_System_Documentation.html - Detailed HTML documentation
 
 KEY IMPLEMENTATION DETAILS
 --------------------------
 - **Data Structure**: Singly Linked List with static head pointer
 - **Student Addition**: Stack-style (front insertion) - O(1) time complexity
+  * Duplicate ID check happens in addNewStudent() function in MenuFunctions.h
+  * Uses StudentManager::searchById() to verify uniqueness before adding
 - **Sorting**: Generic bubble sort with node relinking - O(n²) worst case
   * Supports 4 sort fields: Name (alphabetical), GPA, Age, ID
   * Configurable ascending/descending order
   * Permanent list rearrangement
 - **Search Operations**:
-  * By ID: Linear search - O(n) time, exact match
+  * By ID: Linear search - O(n) time, exact match, returns Student pointer
   * By Name: Linear search - O(n) time, partial match, case-insensitive
 - **Filtering**: Linear scan with predicate matching - O(n) time
   * GPA filters: minimum, maximum, or range
@@ -88,9 +90,11 @@ KEY IMPLEMENTATION DETAILS
 - **Memory Management**: 
   * Dynamic allocation with proper destructor cleanup
   * Static head pointer shared across instances
+  * All instances share the same linked list
 - **Input Validation**: 
-  * Multi-layer validation (format, range, type, uniqueness)
-  * Separate validator and handler classes
+  * Multi-layer validation (format, range, type)
+  * ID uniqueness checked only when adding new students
+  * Separate validator and handler classes (header-only implementation)
   * Forward declaration pattern to avoid circular dependencies
 - **File Persistence**: CSV format (id,name,age,gpa,email,department,gradeCount,grade1,...,grade5)
   * Loaded automatically at program startup
@@ -99,6 +103,10 @@ KEY IMPLEMENTATION DETAILS
   * Invalid/corrupted lines are skipped with error messages
   * Missing fields default to empty strings or zero
 - **Random Generation**: Creates students with realistic random data
+  * Uses RandomStudentGenerator.h utility
+  * Generates unique random IDs (1000-99999 range)
+  * Creates realistic names, ages, GPAs, and optional fields
+  * Configurable batch generation
 
 SEARCH & FILTER EXAMPLES
 ------------------------
@@ -151,6 +159,7 @@ A: Enter a valid age as a whole number between 1 and 99.
 
 Q: "This ID is reserved and cannot be used" error?
 A: The ID already exists in the system. Each student must have a unique ID.
+   This check only happens when adding a new student, not during ID input for search/delete.
 
 Q: "Email must contain '@' at valid position" error?
 A: Enter a valid email format (e.g., user@domain.com) or leave empty to skip.
@@ -191,18 +200,24 @@ TECHNICAL NOTES
 - All string inputs are trimmed and validated before processing
 - Numeric inputs are converted with error checking
 - Email and department fields support empty values (optional)
+- ID uniqueness is only checked during "Add New Student" operation
+- searchById() returns nullptr if student not found, otherwise returns Student pointer
+- All headers use include guards to prevent multiple inclusion
+- Header-only implementation (no .cpp files except main.cpp)
 
 COMPILATION
 -----------
-Requires C++11 or later. Compile all .cpp files together:
-- main.cpp
-- InputValidator.cpp
+This is a header-only project (except main.cpp). No separate .cpp compilation needed.
 
-Example (g++):
-g++ -std=c++11 main.cpp InputValidator.cpp -o StudentManagementSystem
+Requirements: C++11 or later
 
-Example (Code::Blocks):
-Open Apex.cbp and build the project (F9)
+Compile with:
+g++ -std=c++11 main.cpp -o StudentManagementSystem
+
+Or using MinGW on Windows:
+g++ -fdiagnostics-color=always -g main.cpp -o main.exe
+
+All implementation is in header files (.h) for simplicity.
 
 ====================================================
            Created for Academic Purposes

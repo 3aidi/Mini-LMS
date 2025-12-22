@@ -48,7 +48,6 @@ public:
     void setName(const string& n) { name = n; }
     void setAge(int a) { age = a; }
     void setGpa(float g) { gpa = g; }
-    void setGradeCount(int gc) { gradeCount = (gc < 0) ? 0 : (gc > MAX_GRADES ? MAX_GRADES : gc); }
     void setGrade(int index, float g) {
         if (index >= 0 && index < MAX_GRADES)
             grades[index] = g;
