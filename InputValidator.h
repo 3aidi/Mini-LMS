@@ -6,8 +6,6 @@
 
 using namespace std;
 
-class StudentManager;
-
 class InputValidator {
 public:
     InputValidator() = delete;
@@ -32,10 +30,6 @@ public:
             return false;
         }
         if(!isNumeric(id)) {
-            return false;
-        }
-        if(StudentManager::searchById(id)) {
-            cout << "Error: This ID is reserved and cannot be used!\n";
             return false;
         }
         
