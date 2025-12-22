@@ -14,7 +14,7 @@ using namespace std;
 
 class StudentManager {
 private:
-     Student* head = nullptr;  
+     static Student* head;  
     
     void swapNodes(Student* prev, Student* node1) {
         if (!node1 || !node1->next) return;
@@ -247,9 +247,10 @@ public:
             Student* current = head;
             
             while (current->next) {
-                bool needSwap = false;
+                bool needSwap = (descending && current->getGpa() < current->next->getGpa()) ||
+                                (!descending && current->getGpa() > current->next->getGpa());
 
-                if (current->getGpa() < current->next->getGpa()) {
+                if (needSwap) {
                     swapNodes(prev, current);
                     swapped = true;
                     if (prev) {
@@ -416,7 +417,7 @@ public:
                  << current->getAge() << ","
                  << fixed << setprecision(2) << current->getGpa() << ","
                  << current->getEmail() << ","
-                 << current->getDepartment() << " \n";
+                 << current->getDepartment() << "\n";
             current = current->next;
         }
         
@@ -599,6 +600,6 @@ public:
     }
 };
 
-
+Student* StudentManager::head = nullptr;
 
 #endif

@@ -73,6 +73,10 @@ public:
     }
 
     static bool isValidName(const string& name) {
+        if (name.empty()) {
+            cout << "Error: Name cannot be empty!\n";
+            return false;
+        }
         if (name[0] == ' ' || name[0] == '-' || 
             name[name.length()-1] == ' ' || name[name.length()-1] == '-') {
             cout << "Error: Name cannot start or end with spaces or hyphens!\n";

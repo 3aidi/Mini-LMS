@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cstdlib>
 #include <ctime>
 #include "MenuFunctions.h"
 #include "InputHandler.h"

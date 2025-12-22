@@ -2,11 +2,8 @@
 #define MENU_FUNCTIONS_H
 
 #include "StudentManager.h"
-#include "InputValidator.h"
 #include "InputHandler.h"
 #include "RandomStudentGenerator.h"
-#include <cstdlib>
-#include <ctime>
 
 using namespace std;
 

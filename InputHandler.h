@@ -3,8 +3,6 @@
 
 #include <string>
 #include <iostream>
-#include <cmath>
-#include <stdexcept>
 #include "InputValidator.h"
 
 using namespace std;

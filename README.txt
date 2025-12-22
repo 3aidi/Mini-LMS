@@ -27,7 +27,6 @@ CORE FUNCTIONALITY
 - **Flexible Search**: Search by exact ID or partial name (case-insensitive)
 - **Advanced Filtering**: Filter by GPA (min/max/range) or Age (min/max/range)
 - **Multiple Sort Options**: Sort by Name, GPA, Age, or ID with direction control
-- **Individual Grades**: Store up to 5 individual grades per student
 - **Optional Fields**: Email and department are optional
 - **Random Data Generation**: Quickly populate system with test data
 
@@ -56,7 +55,6 @@ INPUT VALIDATION RULES
 ✓ Email: Must contain @ and . in valid positions, alphanumeric + @.-_
          Max 100 characters, optional (can be empty)
 ✓ Department: Letters/spaces/hyphens only (same rules as Name), optional
-✓ Grades: Up to 5 individual grades per student (0.0-100.0)
 
 PROJECT STRUCTURE
 -----------------
@@ -79,7 +77,7 @@ KEY IMPLEMENTATION DETAILS
   * Uses StudentManager::searchById() to verify uniqueness before adding
 - **Sorting**: Generic bubble sort with node relinking - O(n²) worst case
   * Supports 4 sort fields: Name (alphabetical), GPA, Age, ID
-  * Configurable ascending/descending order
+  * Configurable ascending/descending order (sortByGPA properly respects parameter)
   * Permanent list rearrangement
 - **Search Operations**:
   * By ID: Linear search - O(n) time, exact match, returns Student pointer
@@ -96,9 +94,10 @@ KEY IMPLEMENTATION DETAILS
   * ID uniqueness checked only when adding new students
   * Separate validator and handler classes (header-only implementation)
   * Forward declaration pattern to avoid circular dependencies
-- **File Persistence**: CSV format (id,name,age,gpa,email,department,gradeCount,grade1,...,grade5)
+  * Empty string checks prevent crashes (e.g., isValidName validates before accessing characters)
+- **File Persistence**: CSV format (id,name,age,gpa,email,department)
   * Loaded automatically at program startup
-  * Saved after add/delete/update operations
+  * Saved after add/delete/update operations (without trailing spaces)
   * Saved on program exit (option 10)
   * Invalid/corrupted lines are skipped with error messages
   * Missing fields default to empty strings or zero
@@ -131,16 +130,15 @@ SORTING OPTIONS
 
 CSV FILE FORMAT
 ---------------
-id,name,age,gpa,email,department,gradeCount,grade1,grade2,grade3,grade4,grade5
+id,name,age,gpa,email,department
 
 Example:
-12345,John Doe,20,3.75,john@email.com,Computer Science,3,90.0,85.5,88.0,0.0,0.0
-67890,Jane Smith,22,3.90,jane@email.com,Engineering,2,95.0,92.0,0.0,0.0,0.0
+12345,John Doe,20,3.75,john@email.com,Computer Science
+67890,Jane Smith,22,3.90,jane@email.com,Engineering
 
 Notes:
 - First line is NOT a header (pure data)
 - Empty emails/departments are stored as empty fields
-- Unused grade slots are filled with 0.0
 - Fields are comma-separated without spaces
 
 TROUBLESHOOTING
@@ -194,10 +192,11 @@ TECHNICAL NOTES
 ---------------
 - Students are added to the BEGINNING of the list (LIFO - Last In First Out)
 - Sorting permanently rearranges the linked list structure
-- Static head pointer means all StudentManager instances share the same list
+- Static head pointer ensures all operations work on the same shared list
 - Memory is properly cleaned up when the program exits normally
 - CSV loading skips invalid lines but reports errors to console
 - All string inputs are trimmed and validated before processing
+- Empty string checks prevent crashes in validation functions
 - Numeric inputs are converted with error checking
 - Email and department fields support empty values (optional)
 - ID uniqueness is only checked during "Add New Student" operation
