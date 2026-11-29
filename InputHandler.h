@@ -5,7 +5,12 @@
 #include <iostream>
 #include "InputValidator.h"
 
-using namespace std;
+using std::string;
+using std::cout;
+using std::cin;
+using std::getline;
+using std::stoi;
+using std::stof;
 
 class InputHandler {
 private:
