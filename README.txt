@@ -221,3 +221,20 @@ All implementation is in header files (.h) for simplicity.
 ====================================================
            Created for Academic Purposes
 ====================================================
+
+
+
+BUILD AND RUN
+-------------
+Build with the included Makefile (any C++17 compiler):
+
+    make
+    ./student-management
+
+Or compile directly:
+
+    g++ -std=c++17 -Wall -Wextra -o student-management main.cpp
+
+The program reads and writes students.csv in the working directory. That file is
+not in the repository because it holds real student records; students.sample.csv
+shows the expected columns: id,name,age,gpa,email,department.

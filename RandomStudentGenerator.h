@@ -5,7 +5,9 @@
 #include <ctime>
 #include <string>
 
-using namespace std;
+using std::string;
+using std::to_string;
+using std::find;
 
 class RandomStudentGenerator {
 public:

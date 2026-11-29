@@ -1,0 +1,8 @@
+# Build output
+*.exe
+student-management
+*.o
+*.obj
+
+# Student records created at runtime
+students.csv

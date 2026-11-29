@@ -5,7 +5,11 @@
 #include <string>
 #include <iomanip>
 
-using namespace std;
+using std::string;
+using std::cout;
+using std::endl;
+using std::setprecision;
+using std::fixed;
 
 class Student {
 private:
