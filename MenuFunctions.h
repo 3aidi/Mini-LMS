@@ -5,7 +5,11 @@
 #include "InputHandler.h"
 #include "RandomStudentGenerator.h"
 
-using namespace std;
+using std::string;
+using std::cout;
+using std::endl;
+using std::sort;
+using std::greater;
 
 void displayMenu() {
     cout << "\n===== STUDENT MANAGEMENT SYSTEM =====" << endl;
