@@ -10,11 +10,28 @@
 #include <vector>
 #include <cctype>
 
-using namespace std;
+using std::string;
+using std::vector;
+using std::cout;
+using std::ifstream;
+using std::ofstream;
+using std::fstream;
+using std::stringstream;
+using std::getline;
+using std::stoi;
+using std::stof;
+using std::setprecision;
+using std::fixed;
+using std::sort;
+using std::find;
+using std::greater;
+using std::swap;
+using std::reverse;
+using std::tolower;
 
 class StudentManager {
 private:
-     static Student* head;  
+     inline static Student* head = nullptr;  
     
     void swapNodes(Student* prev, Student* node1) {
         if (!node1 || !node1->next) return;
@@ -600,6 +617,5 @@ public:
     }
 };
 
-Student* StudentManager::head = nullptr;
 
 #endif
